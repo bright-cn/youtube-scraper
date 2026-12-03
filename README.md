@@ -2,7 +2,7 @@
 
 使用 Python 将 YouTube 视频、转录、Shorts、评论和频道抓取为 JSON。无需 YouTube Data API 密钥，不受配额限制。基于 [Bright Data YouTube 爬虫工具 API](https://www.bright.cn/products/web-scraper/youtube?utm_source=github&utm_medium=referral&utm_content=youtube-scraper) 构建。新账户每月可获得 5,000 点免费额度。
 
-[![实时检查](https://github.com/bright-cn/youtube-scraper/actions/workflows/live.yml/badge.svg)](https://github.com/bright-cn/youtube-scraper/actions/workflows/live.yml) [![上次验证](https://img.shields.io/badge/last%20verified-9%20Nov%202026-brightgreen)](https://github.com/bright-cn/youtube-scraper/actions/workflows/live.yml) <!-- verified: rewritten by the daily run -->
+[![实时检查](https://github.com/bright-cn/youtube-scraper/actions/workflows/live.yml/badge.svg)](https://github.com/bright-cn/youtube-scraper/actions/workflows/live.yml) [![上次验证](https://img.shields.io/badge/last%20verified-30%20Nov%202026-brightgreen)](https://github.com/bright-cn/youtube-scraper/actions/workflows/live.yml) <!-- verified: rewritten by the weekly run -->
 
 [快速入门](#如何使用-python-抓取-youtube-视频) · [无需 API 密钥](#无需-youtube-data-api-即可抓取-youtube) · [CLI](#批量-youtube-搜索爬虫-cli) · [端点](#抓取-youtube-视频转录shorts频道和评论) · [转录](#抓取-youtube-视频转录) · [数据](#youtube-视频数据字段json) · [错误](#youtube-爬虫工具错误) · [MCP 和 Claude Code](#youtube-mcp-服务器和-claude-code-技能) · [免费额度](#这个-youtube-爬虫工具免费吗) · [文档](https://docs.brightdata.com/products/scrapers/youtube/introduction) · [支持](#支持)
 
@@ -379,10 +379,10 @@ url  title  youtuber  views  likes  num_comments  date_posted  video_length  tra
 代码未硬编码任何字段列表。API 返回的任何内容都会进入每条数据行以及命令生成的文件。
 
 <!-- fields:start -->
-每天根据已发布的架构 [scrapers-full.json](https://docs.brightdata.com/scrapers-full.json) 重新生成，因此不会过时。记录会包含适用于它的字段，以及 `timestamp` 和 `input`；示例文件中的第一个视频有 51 个键。
+每周根据已发布的模式文件 [scrapers-full.json](https://docs.brightdata.com/scrapers-full.json) 重新生成，因此不会过时。每条记录都包含适用于它的字段，以及 `timestamp` 和 `input`；示例文件中的第一个视频有 51 个键。
 
 <details>
-<summary>全部 49 个视频字段，<code>gd_lk56epmy2i5g7lzu0k</code></summary>
+<summary>全部 58 个视频字段，<code>gd_lk56epmy2i5g7lzu0k</code></summary>
 
 | 字段 | 类型 | 描述 |
 | --- | --- | --- |
@@ -435,6 +435,15 @@ url  title  youtuber  views  likes  num_comments  date_posted  video_length  tra
 | `ai_content_label` | 布尔值 | 表示视频是否被创作者标记或被 YouTube 自动检测为 AI 生成或经过大幅 AI 修改。 |
 | `live_status` | 文本 | 视频的直播状态，等同于 yt-dlp 的 live_status。值为 "is_live"、"was_live" 或 "not_live" 之一，根据 YouTube 的信息字符串（例如 "Streamed live 29 minutes ago"）解析；普通视频默认为 "not_live" |
 | `comments` | 数组 | 视频最相关的 10 条评论 |
+| `video_size_bytes` | 数字 | video_size_bytes |
+| `audio_size_bytes` | 数字 | audio_size_bytes |
+| `total_size_bytes` | 数字 | total_size_bytes |
+| `video_itag` | 数字 | video_itag |
+| `still_image_probability` | 数字 | still_image_probability |
+| `static_score` | 数字 | static_score |
+| `original_audio_country` | 文本 | 原始音频的国家/地区 |
+| `is_web_embedded_player` | 布尔值 | 需要网页嵌入式播放器 |
+| `original_audio_track_language` | 文本 | 音轨语言 |
 
 </details>
 
@@ -519,7 +528,7 @@ url  title  youtuber  views  likes  num_comments  date_posted  video_length  tra
   ...
 ```
 
-包含一个视频及其所有字段的完整文件位于 [examples/sample_output.json](examples/sample_output.json)。
+完整文件（包含一个具有所有字段的视频）位于 [examples/sample_output.json](https://github.com/bright-cn/youtube-scraper/blob/main/examples/sample_output.json)。
 
 </details>
 
@@ -594,11 +603,11 @@ bdata pipelines run gd_lk56epmy2i5g7lzu0k discover_by_keyword --keyword "python 
 
 ## 支持
 
-此仓库中的错误：[提交 issue](https://github.com/bright-cn/youtube-scraper/issues)，[CONTRIBUTING.md](CONTRIBUTING.md) 说明了需要提供哪些信息。关于 API、你的账户或额度的任何问题，请联系 [Bright Data 支持团队](https://brightdata.zendesk.com/hc/en-us/requests/new)。
+此仓库中的错误：[提交 issue](https://github.com/bright-cn/youtube-scraper/issues)；[CONTRIBUTING.md](https://github.com/bright-cn/youtube-scraper/blob/main/CONTRIBUTING.md) 说明了需要提供哪些信息。任何与 API、你的账户或额度相关的问题，请联系 [Bright Data 支持团队](https://brightdata.zendesk.com/hc/en-us/requests/new)。
 
 ## 许可证
 
-[Apache 2.0](LICENSE)。
+[Apache 2.0](https://github.com/bright-cn/youtube-scraper/blob/main/LICENSE)。
 
 ## YouTube Node.js 爬虫工具
 
